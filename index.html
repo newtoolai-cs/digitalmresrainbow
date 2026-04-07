@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Marketing Digital - Regalos en Vivo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #111;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ===== PHONE CONTAINER ===== */
+  .phone-container {
+    width: 100%; height: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 431px) {
+    body { display: flex; align-items: center; justify-content: center; background: #1a1a2e; }
+    .phone-container {
+      height: 92vh; max-height: 932px;
+      border-radius: 44px;
+      box-shadow: 0 0 0 3px #222, 0 0 80px rgba(0,0,0,.6);
+    }
+  }
+
+  /* ===== SCREENS ===== */
+  .screen {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    transition: opacity .5s ease;
+    opacity: 0; pointer-events: none;
+    overflow: hidden;
+  }
+  .screen.active { opacity: 1; pointer-events: auto; }
+
+  /* ======================================================
+     SCREEN 1 — LIGHT / Recibe Regalos
+     ====================================================== */
+  #screen1 {
+    background: linear-gradient(135deg,
+      #1a0a2e 0%,
+      #2d1b4e 12%,
+      #1b2a4a 24%,
+      #0f3a3a 36%,
+      #1a3a1a 48%,
+      #3a3a0f 60%,
+      #4a2a0f 72%,
+      #4a1a1a 84%,
+      #2e0a2e 100%
+    );
+  }
+
+  /* Floating emojis behind content */
+  .floating-emojis {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 0;
+  }
+  .floating-emojis span {
+    position: absolute;
+    animation: floatEmoji 3s ease-in-out infinite;
+  }
+  @keyframes floatEmoji {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(8deg); }
+  }
+
+  .s1-scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center;
+    padding: 24px 24px 100px;
+    text-align: center;
+  }
+
+  .s1-character { font-size: 80px; line-height: 1; margin-bottom: 8px; }
+
+  .s1-title {
+    font-size: 22px; font-weight: 800; color: #fff;
+    margin-bottom: 10px; line-height: 1.25;
+  }
+  .s1-subtitle {
+    font-size: 13.5px; color: rgba(255,255,255,.7); line-height: 1.6;
+    margin-bottom: 16px; max-width: 300px;
+  }
+  .s1-emojis { font-size: 26px; margin-bottom: 16px; }
+  .s1-legal {
+    font-size: 11.5px; color: rgba(255,255,255,.5); line-height: 1.7;
+    max-width: 300px;
+  }
+  .s1-legal a { color: #e91e63; text-decoration: none; font-weight: 700; }
+
+  /* Fixed bottom button */
+  .btn-fixed-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 12px 24px calc(env(safe-area-inset-bottom, 12px) + 12px);
+    z-index: 10;
+  }
+  #screen1 .btn-fixed-bottom {
+    background: linear-gradient(transparent 0%, rgba(26,10,46,.9) 35%);
+  }
+
+  .btn-pink {
+    display: block; width: 100%;
+    padding: 15px; border: none; border-radius: 50px;
+    background: linear-gradient(135deg, #ff4081, #e91e63);
+    color: #fff; font-size: 16px; font-weight: 700;
+    cursor: pointer; text-align: center;
+    letter-spacing: .3px;
+    box-shadow: 0 4px 18px rgba(233,30,99,.3);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-pink:active { transform: scale(.96); }
+
+  /* ======================================================
+     SCREEN 2 — CONFETTI + WHITE MODAL
+     ====================================================== */
+  #screen2 {
+    background: linear-gradient(135deg,
+      #0a1a2e 0%,
+      #0f2a4a 15%,
+      #0a2e2e 30%,
+      #1a3a1a 50%,
+      #3a3a0f 70%,
+      #4a2a1a 85%,
+      #2e0a1a 100%
+    );
+    align-items: center;
+    justify-content: flex-start;
+    padding: calc(env(safe-area-inset-top, 0px) + 16px) 24px 0;
+  }
+
+  .confetti-layer {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute; top: -20px;
+    animation: confettiFall linear infinite;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: .6; }
+  }
+
+  .s2-modal {
+    background: #fff; border-radius: 20px;
+    padding: 28px 22px 22px; text-align: center;
+    width: 100%; max-width: 340px;
+    box-shadow: 0 16px 50px rgba(0,0,0,.3);
+    animation: modalPop .5s cubic-bezier(.34,1.56,.64,1);
+    position: relative; z-index: 2;
+    flex-shrink: 0;
+  }
+  @keyframes modalPop {
+    0% { transform: scale(.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .s2-modal .emoji-big { font-size: 40px; margin-bottom: 10px; }
+  .s2-modal h2 { font-size: 19px; font-weight: 800; color: #111; margin-bottom: 8px; line-height: 1.3; }
+
+  .s2-hand {
+    font-size: 48px; margin-top: 16px;
+    animation: handTap 1.2s ease-in-out infinite;
+    position: relative; z-index: 3;
+    align-self: flex-end;
+    margin-right: 20%;
+    flex-shrink: 0;
+  }
+  @keyframes handTap {
+    0%, 100% { transform: translateY(0) rotate(-12deg); }
+    50% { transform: translateY(-8px) rotate(-12deg); }
+  }
+
+  /* Dimmed OK in screen2 */
+  .s2-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 12px 24px calc(env(safe-area-inset-bottom, 12px) + 12px);
+    background: linear-gradient(transparent, rgba(46,10,26,.4) 40%);
+    z-index: 1;
+  }
+
+  /* ======================================================
+     SCREEN 3 — DARK GIFT COLLECTION
+     ====================================================== */
+  #screen3 {
+    background: linear-gradient(135deg,
+      #2e0a2e 0%,
+      #4a1a2e 14%,
+      #4a2a0f 28%,
+      #3a3a0f 42%,
+      #1a3a1a 56%,
+      #0f2a3a 70%,
+      #0a1a4a 84%,
+      #1a0a2e 100%
+    );
+  }
+  .glow-top, .glow-bottom {
+    position: absolute; left: 0; right: 0;
+    pointer-events: none; z-index: 0;
+  }
+  .glow-top {
+    top: 0; height: 100px;
+    background: linear-gradient(180deg, rgba(180,20,20,.15), transparent);
+  }
+  .glow-bottom {
+    bottom: 0; height: 100px;
+    background: linear-gradient(0deg, rgba(0,80,80,.12), transparent);
+  }
+
+  .s3-layout {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center;
+    position: relative; z-index: 1;
+    padding: 0 16px;
+    padding-bottom: 90px;
+  }
+
+  .s3-pill {
+    margin-top: 28px;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,215,0,.25);
+    border-radius: 20px; padding: 7px 16px;
+    color: #ffd700; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+    flex-shrink: 0;
+    animation: pillSlide .6s ease;
+    white-space: nowrap;
+  }
+  @keyframes pillSlide {
+    0% { transform: translateY(-30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Gift grid */
+  .gifts-grid {
+    flex: 1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    align-content: center;
+    padding: 10px 0;
+    max-width: 340px;
+  }
+  .gift-cell {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 4px;
+    opacity: 0;
+    transition: opacity .5s ease, transform .5s ease;
+    transform: translateY(16px);
+    cursor: pointer;
+  }
+  .gift-cell.visible {
+    opacity: 1;
+    transform: translateY(0);
+    animation: giftFloat 4s ease-in-out infinite;
+  }
+  @keyframes giftFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .gift-cell:active { transform: scale(.92); }
+
+  .gift-icon-wrap {
+    position: relative;
+    font-size: 38px;
+    filter: drop-shadow(0 0 14px rgba(100,100,255,.2));
+    line-height: 1;
+  }
+  .gift-badge {
+    position: absolute; top: -6px; right: -14px;
+    background: #d4a300; color: #111;
+    font-size: 10px; font-weight: 800;
+    padding: 2px 6px; border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.3);
+    white-space: nowrap;
+  }
+  .gift-label {
+    color: #aaa; font-size: 10px; font-weight: 600;
+    text-align: center; line-height: 1.2;
+    max-width: 80px;
+  }
+
+  /* Coin counter */
+  .s3-coins {
+    display: flex; align-items: baseline; gap: 6px;
+    flex-shrink: 0;
+    padding: 6px 0 4px;
+  }
+  .s3-coins .icon { font-size: 22px; }
+  .s3-coins .value {
+    font-size: 32px; font-weight: 900; color: #ffd700;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 16px rgba(255,215,0,.3);
+  }
+  .s3-coins .label { font-size: 13px; color: #777; }
+
+  #screen3 .btn-fixed-bottom {
+    background: linear-gradient(transparent 0%, rgba(26,10,46,.9) 35%);
+  }
+
+  /* ======================================================
+     SCREEN 4 — FINAL DARK MODAL
+     ====================================================== */
+  #screen4 {
+    background: linear-gradient(135deg,
+      #1a0a1a 0%,
+      #2e0a2e 16%,
+      #1a0a4a 32%,
+      #0a2a3a 48%,
+      #0a3a2a 64%,
+      #2a3a0a 80%,
+      #3a1a0a 100%
+    );
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .s4-modal {
+    background: #1c1c2e; border-radius: 20px;
+    padding: 32px 24px 24px; text-align: center;
+    width: 100%; max-width: 340px;
+    box-shadow: 0 16px 50px rgba(0,0,0,.5);
+    animation: modalPop .5s cubic-bezier(.34,1.56,.64,1);
+    position: relative; z-index: 2;
+  }
+  .s4-modal .emoji-big { font-size: 48px; margin-bottom: 14px; }
+  .s4-modal h2 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+
+  .s4-hand {
+    font-size: 48px; margin-top: 16px;
+    animation: handTap 1.2s ease-in-out infinite;
+    position: relative; z-index: 3;
+    align-self: flex-end;
+    margin-right: 16%;
+  }
+
+  /* ===== PROGRESS DOTS ===== */
+  .progress-dots {
+    position: absolute; bottom: 4px;
+    display: flex; gap: 8px; z-index: 50;
+    left: 50%; transform: translateX(-50%);
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%; background: rgba(255,255,255,.2);
+    transition: all .3s; cursor: pointer;
+    border: none; padding: 0;
+  }
+  .dot.active {
+    background: #e91e63; width: 24px; border-radius: 4px;
+  }
+
+  /* ===== SMALL SCREEN OVERRIDES ===== */
+  @media (max-height: 680px) {
+    .s1-character { font-size: 60px; }
+    .s1-title { font-size: 20px; margin-bottom: 8px; }
+    .s1-subtitle { font-size: 12.5px; margin-bottom: 12px; }
+    .s1-emojis { font-size: 22px; margin-bottom: 10px; }
+    .s1-legal { font-size: 11px; }
+    .s1-scroll { padding-top: 16px; }
+
+    .s2-modal .emoji-big { font-size: 34px; }
+    .s2-modal h2 { font-size: 17px; }
+    .s2-hand { font-size: 40px; }
+
+    .gift-icon-wrap { font-size: 32px; }
+    .s3-coins .value { font-size: 26px; }
+
+    .s4-modal .emoji-big { font-size: 40px; }
+    .s4-modal h2 { font-size: 20px; }
+  }
+
+  @media (max-height: 580px) {
+    .s1-character { font-size: 48px; margin-bottom: 4px; }
+    .s1-title { font-size: 18px; }
+    .s1-scroll { padding: 12px 20px 90px; }
+
+    .s2-modal { padding: 20px 18px 18px; }
+
+    .s3-pill { margin-top: 20px; font-size: 12px; padding: 5px 12px; }
+    .gifts-grid { gap: 4px; }
+    .gift-icon-wrap { font-size: 28px; }
+    .gift-badge { font-size: 9px; padding: 1px 5px; }
+    .gift-label { font-size: 9px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-container" id="app">
+
+  <!-- ==================== PANTALLA 1: CLARA ==================== -->
+  <div class="screen active" id="screen1">
+    <div class="floating-emojis" id="floatingEmojis"></div>
+
+    <div class="s1-scroll">
+      <div class="s1-character">💁‍♀️</div>
+
+      <h1 class="s1-title">Recibe Regalos en Vivo</h1>
+
+      <p class="s1-subtitle">
+        Haz transmisiones EN VIVO para empezar a recibir Regalos
+        de tus espectadores y monetiza tu contenido.
+      </p>
+
+      <div class="s1-emojis">😊 🤗</div>
+
+      <p class="s1-legal">
+        Las cuentas elegibles deben estar en buen estado, cumplir con
+        nuestras <a href="#">Normas de la Comunidad</a>, aceptar los
+        <a href="#">Terminos de Servicio</a>,
+        la <a href="#">Politica de Privacidad</a> y la
+        <a href="#">Politica de Recompensas</a>.
+      </p>
+    </div>
+
+    <div class="btn-fixed-bottom">
+      <button class="btn-pink" onclick="goTo(2)">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- ==================== PANTALLA 2: CONFETI + MODAL ==================== -->
+  <div class="screen" id="screen2">
+    <div class="confetti-layer" id="confetti1"></div>
+
+    <div class="s2-modal">
+      <div class="emoji-big">🎉 🥳</div>
+      <h2>¡Articulos agregados a tu cuenta!</h2>
+      <button class="btn-pink" onclick="goTo(3)">¡Vamos!</button>
+    </div>
+
+    <div class="s2-hand">👆</div>
+
+    <div class="s2-bottom">
+      <button class="btn-pink" style="opacity:.45;" disabled>Aceptar</button>
+    </div>
+  </div>
+
+  <!-- ==================== PANTALLA 3: REGALOS OSCUROS ==================== -->
+  <div class="screen" id="screen3">
+    <div class="glow-top"></div>
+    <div class="glow-bottom"></div>
+
+    <div class="s3-layout">
+      <div class="s3-pill" id="notifPill">
+        <span>💰</span>
+        <span id="notifText">+10K Galaxy</span>
+      </div>
+
+      <div class="gifts-grid" id="giftsGrid"></div>
+
+      <div class="s3-coins">
+        <span class="icon">💰</span>
+        <span class="value" id="coinVal">0</span>
+        <span class="label">monedas recolectadas</span>
+      </div>
+    </div>
+
+    <div class="btn-fixed-bottom" id="s3Btn">
+      <button class="btn-pink" onclick="goTo(4)">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- ==================== PANTALLA 4: MODAL FINAL ==================== -->
+  <div class="screen" id="screen4">
+    <div class="confetti-layer" id="confetti2"></div>
+
+    <div class="s4-modal">
+      <div class="emoji-big">🎉</div>
+      <h2>¡Regalos Recolectados!</h2>
+      <button class="btn-pink" onclick="goTo(1)">¡Genial! 🚀</button>
+    </div>
+
+    <div class="s4-hand">👆</div>
+  </div>
+
+  <!-- Indicadores de progreso -->
+  <div class="progress-dots" id="dots">
+    <button class="dot active" onclick="goTo(1)"></button>
+    <button class="dot" onclick="goTo(2)"></button>
+    <button class="dot" onclick="goTo(3)"></button>
+    <button class="dot" onclick="goTo(4)"></button>
+  </div>
+</div>
+
+<script>
+/* ===== ESTADO ===== */
+let cur = 1;
+
+/* ===== NAVEGACION ===== */
+function goTo(n) {
+  if (n === cur) return;
+  document.getElementById('screen' + cur).classList.remove('active');
+  document.getElementById('screen' + n).classList.add('active');
+  document.querySelectorAll('#dots .dot').forEach((d, i) =>
+    d.classList.toggle('active', i === n - 1));
+  cur = n;
+  if (n === 2) spawnConfetti('confetti1');
+  if (n === 3) startGifts();
+  if (n === 4) spawnConfetti('confetti2');
+}
+
+/* ===== EMOJIS FLOTANTES (pantalla 1) ===== */
+const emojiSet = ['💵','💎','⭐','🎀','💰','🌟','✨','🪙','💸','🤑','😍','🥳','💝','🎊'];
+const emC = document.getElementById('floatingEmojis');
+for (let i = 0; i < 18; i++) {
+  const s = document.createElement('span');
+  s.textContent = emojiSet[~~(Math.random() * emojiSet.length)];
+  s.style.cssText = `
+    left: ${Math.random() * 85}%;
+    top: ${Math.random() * 50}%;
+    font-size: ${14 + Math.random() * 18}px;
+    animation-delay: ${Math.random() * 3}s;
+    animation-duration: ${2.5 + Math.random() * 2}s;
+    opacity: ${.3 + Math.random() * .4};
+  `;
+  emC.appendChild(s);
+}
+
+/* ===== CONFETI ===== */
+function spawnConfetti(id) {
+  const c = document.getElementById(id);
+  c.innerHTML = '';
+  const cols = ['#ff3b6e','#1da1f2','#ffd700','#00e676','#ff9800','#9c27b0','#00bcd4','#ff5722','#e91e63','#4caf50','#2196f3','#ffeb3b'];
+  for (let i = 0; i < 100; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    const sz = 5 + Math.random() * 12;
+    const col = cols[~~(Math.random() * cols.length)];
+    const shape = ~~(Math.random() * 3);
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (2 + Math.random() * 3) + 's';
+    p.style.animationDelay = Math.random() * 2 + 's';
+    if (shape === 0) {
+      p.style.width = p.style.height = sz + 'px';
+      p.style.borderRadius = '50%';
+      p.style.background = col;
+    } else if (shape === 1) {
+      p.style.width = sz + 'px';
+      p.style.height = sz * .4 + 'px';
+      p.style.borderRadius = '2px';
+      p.style.background = col;
+    } else {
+      p.style.width = p.style.height = '0';
+      p.style.borderLeft = sz / 2 + 'px solid transparent';
+      p.style.borderRight = sz / 2 + 'px solid transparent';
+      p.style.borderBottom = sz + 'px solid ' + col;
+    }
+    c.appendChild(p);
+  }
+}
+
+/* ===== COLECCION DE REGALOS (Pantalla 3) ===== */
+const gifts = [
+  { name: 'Galaxy',          val: '10K',   emoji: '💎',    num: 10000  },
+  { name: 'Leon & Lion',     val: '34K',   emoji: '🦁',    num: 34000  },
+  { name: 'Estrellas TikTok',val: '40.0K', emoji: '🌟',    num: 40000  },
+  { name: 'Interestelar',    val: '10K',   emoji: '🧑‍🚀', num: 10000  },
+  { name: 'Zeus',            val: '34K',   emoji: '⚡',    num: 34000  },
+  { name: 'Universo TikTok', val: '45.0K', emoji: '🌌',    num: 45000  },
+  { name: 'Ballena Buceando',val: '10K',   emoji: '🐋',    num: 10000  },
+  { name: 'Campeon',         val: '34K',   emoji: '🏆',    num: 34000  }
+];
+let gStarted = false, coins = 0;
+
+function startGifts() {
+  if (gStarted) return;
+  gStarted = true;
+  coins = 0;
+  const grid = document.getElementById('giftsGrid');
+  grid.innerHTML = '';
+
+  gifts.forEach((g, i) => {
+    const cell = document.createElement('div');
+    cell.className = 'gift-cell';
+    cell.style.animationDelay = (i * .35) + 's';
+    cell.innerHTML = `
+      <div class="gift-icon-wrap">
+        ${g.emoji}
+        <span class="gift-badge">${g.val}</span>
+      </div>
+      <span class="gift-label">${g.name}</span>
+    `;
+    grid.appendChild(cell);
+
+    setTimeout(() => {
+      cell.classList.add('visible');
+      coins += g.num;
+      animCoins(coins);
+      updNotif(g);
+    }, (i + 1) * 500);
+  });
+}
+
+function animCoins(target) {
+  const el = document.getElementById('coinVal');
+  const start = parseInt(el.textContent.replace(/\s/g, '')) || 0;
+  const t0 = performance.now();
+  function tick(now) {
+    const p = Math.min((now - t0) / 600, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const v = Math.round(start + (target - start) * ease);
+    el.textContent = v.toLocaleString('es').replace(/,/g, ' ');
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function updNotif(g) {
+  const pill = document.getElementById('notifPill');
+  pill.style.animation = 'none';
+  pill.offsetHeight;
+  pill.style.animation = 'pillSlide .5s ease';
+  document.getElementById('notifText').textContent = '+' + g.val + ' ' + g.name;
+}
+
+/* ===== DESLIZAR ===== */
+let sx = 0;
+document.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sx;
+  if (Math.abs(dx) > 50) {
+    if (dx < 0 && cur < 4) goTo(cur + 1);
+    if (dx > 0 && cur > 1) goTo(cur - 1);
+  }
+});
+
+/* ===== REPRODUCCION AUTOMATICA ===== */
+let ap;
+function autoPlay() {
+  const delays = [3500, 3000, 5000, 3500];
+  let s = cur;
+  function next() {
+    s = s >= 4 ? 1 : s + 1;
+    goTo(s);
+    ap = setTimeout(next, delays[s - 1]);
+  }
+  ap = setTimeout(next, delays[s - 1]);
+}
+setTimeout(autoPlay, 1500);
+
+['click', 'touchstart'].forEach(ev =>
+  document.addEventListener(ev, () => {
+    if (ap) { clearTimeout(ap); ap = null; }
+  }, { once: true })
+);
+</script>
+</body>
+</html>
